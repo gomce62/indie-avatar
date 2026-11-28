@@ -9,10 +9,15 @@ export const OUTFITS = Object.freeze({
   skort: { key: 'skort', label: 'Skort & Knit', mode: 'day' },
   rashguard: { key: 'rashguard', label: 'Surf Rashguard', mode: 'day' },
   cozy: { key: 'cozy', label: 'Cozy Knit', mode: 'day' },
+  cool_fleece: { key: 'cool_fleece', label: 'Teal Quarter-Zip', mode: 'day' },
+  cool_cardi: { key: 'cool_cardi', label: 'Coastal Cardigan', mode: 'day' },
   rainy: { key: 'rainy', label: 'Rainy Day', mode: 'rainy' },
   night_black: { key: 'night_black', label: 'Black Mini', mode: 'night' },
   night_bw: { key: 'night_bw', label: 'B&W Wrap Mini', mode: 'night' },
   night_cowl: { key: 'night_cowl', label: 'Cowl & Mini', mode: 'night' },
+  night_burgundy: { key: 'night_burgundy', label: 'Burgundy Halter', mode: 'night' },
+  night_navy: { key: 'night_navy', label: 'Navy Blazer Dress', mode: 'night' },
+  night_teal: { key: 'night_teal', label: 'Coastal Teal Wrap Mini', mode: 'night' },
 });
 
 export const ALL_OUTFIT_KEYS = Object.freeze(Object.keys(OUTFITS));
