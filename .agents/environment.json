@@ -1,0 +1,3 @@
+{
+  "install": "node --check src/indie-presenter.js"
+}
