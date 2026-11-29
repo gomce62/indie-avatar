@@ -155,3 +155,16 @@ Supported `postMessage` commands: `{ type: 'indie:configure', config }`, `{ type
 
 Always serve consuming pages over `http://localhost` (e.g., `python3 -m http.server` or VS Code Live Server) or HTTPS—browsers block `<script type="module">` over `file://`.
 
+---
+
+## 7. Planned Artwork Refresh (Reference Notes)
+
+When regenerating or adding Indie outfit sprites:
+
+1. **Face, Blue Eyes & Hair Reference:** Match [`assets/ref_face_hair.png`](./assets/ref_face_hair.png) — bright blue eyes, warm natural smile, and layered golden-blonde wavy hair. (Keep face-only `mid`, `open`, `blink`, and `round` overlays aligned with `closed`.)
+2. **Body Proportions Reference:** Match [`assets/indie_night_teal_closed.png`](./assets/indie_night_teal_closed.png) and [`assets/indie_cool_cardi_closed.png`](./assets/indie_cool_cardi_closed.png) for shoulders, waist, and hips (avoid overly narrow silhouettes).
+3. **New Family-Friendly Outfits to Add:**
+   - `rainy_tv`: LA TV weather-anchor rainy-day outfit (open tailored trench coat over a fitted, broadcast-safe V-neck above-knee sheath dress + heeled ankle boots, holding the umbrella).
+   - `studio_bw`: Family-friendly B&W Wrap Midi (higher neckline / camisole coverage + above-knee hemline).
+
+
