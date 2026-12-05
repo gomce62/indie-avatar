@@ -1355,15 +1355,13 @@ export class IndiePresenter extends HTMLElement {
       this._mouthState = 'rest';
       this._applyFaceState();
 
-      if (isSentenceEnd) {
-        const smileWait = setTimeout(() => {
-          if (this._isSpeaking) {
-            this._mouthState = 'closed';
-            this._applyFaceState();
-          }
-        }, 200);
-        this._visemeTimers.push(smileWait);
-      }
+      const smileWait = setTimeout(() => {
+        if (this._isSpeaking) {
+          this._mouthState = 'closed';
+          this._applyFaceState();
+        }
+      }, isSentenceEnd ? 140 : 220);
+      this._visemeTimers.push(smileWait);
     }, settleDelay);
   }
 
@@ -1387,19 +1385,21 @@ export class IndiePresenter extends HTMLElement {
       const progress = Math.min(1, elapsed / estimatedMs);
       const wordFloat = progress * totalWords;
       const wordIdx = Math.min(totalWords - 1, Math.floor(wordFloat));
-      const wordFrac = wordFloat - wordIdx;
+      const wordFrac = progress >= 1 ? 1 : (wordFloat - wordIdx);
 
       this._highlightWordByIndex(wordIdx);
 
       const entry = wordVisemes[wordIdx];
       let nextState = 'rest';
-      if (wordFrac < 0.78) {
+      if (progress >= 1 || (wordIdx === totalWords - 1 && wordFrac >= 0.78)) {
+        nextState = 'closed';
+      } else if (wordFrac < 0.78) {
         if (entry.seq.length > 1 && wordFrac >= 0.39) {
           nextState = entry.seq[1];
         } else {
           nextState = entry.seq[0];
         }
-      } else if (entry.endSmile && wordFrac >= 0.90) {
+      } else if (entry.endSmile && wordFrac >= 0.88) {
         nextState = 'closed';
       }
 
