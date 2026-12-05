@@ -279,7 +279,6 @@
         <div>
           <indie-presenter
             id="demo-presenter"
-            outfits="shorts,cozy,skort,rainy,night_black"
             outfit="cozy"
             mode="day"
             bg-day="assets/bg_lake_tahoe.svg"
@@ -319,7 +318,7 @@
               <span>1. Selectable Outfits</span>
               <div style="display: flex; gap: 6px;">
                 <button type="button" class="btn btn-sm" id="outfits-lake-btn">Lake Set</button>
-                <button type="button" class="btn btn-sm" id="outfits-all-btn">All 9</button>
+                <button type="button" class="btn btn-sm" id="outfits-all-btn">All 20</button>
               </div>
             </div>
             <div class="outfit-grid" id="outfit-grid"></div>
@@ -452,7 +451,7 @@
       const iframeSnippetEl = document.getElementById('iframe-snippet');
 
       let activeSourceTab = 'telemetry';
-      let enabledOutfits = ['shorts', 'cozy', 'skort', 'rainy', 'night_black'];
+      let enabledOutfits = [...ALL_OUTFIT_KEYS];
 
       function renderOutfitCheckboxes() {
         outfitGrid.innerHTML = '';
@@ -709,7 +708,10 @@ ${attrs.join('\n')}
               lon: -120.0324,
             });
           } else if (p === 'night') {
-            enabledOutfits = ['night_black', 'night_bw', 'night_cowl'];
+            enabledOutfits = [
+              'night_black', 'night_bw', 'night_cowl', 'night_burgundy', 'night_navy', 'night_teal',
+              'studio_coral', 'red_skirt', 'studio_cream', 'studio_berry', 'studio_bw'
+            ];
             modeSelect.value = 'night';
             locNameInput.value = 'Evening Studio';
             badgeTextInput.value = 'Nightly Weather Desk';
