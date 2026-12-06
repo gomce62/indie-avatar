@@ -21,7 +21,7 @@ export const OUTFITS = Object.freeze({
   night_teal: { key: 'night_teal', label: 'Coastal Teal Wrap Mini', mode: 'night' },
   studio_coral: { key: 'studio_coral', label: 'Coral Sheath Dress', mode: 'night' },
   red_skirt: { key: 'red_skirt', label: 'Red Skirt & B&W Top', mode: 'night' },
-  studio_cream: { key: 'studio_cream', label: 'Sweater & Pencil Skirt', mode: 'night' },
+  studio_cream: { key: 'studio_cream', label: 'Sweater & Navy Skirt', mode: 'night' },
   studio_berry: { key: 'studio_berry', label: 'Berry Blazer Dress', mode: 'night' },
   studio_bw: { key: 'studio_bw', label: 'B&W Wrap Midi', mode: 'night' },
 });
